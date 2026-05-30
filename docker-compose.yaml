@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: hw10-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: contacts_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_hw10_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: hw10-fastapi
+    restart: always
+    depends_on:
+      - postgres
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+
+volumes:
+  postgres_hw10_data:
